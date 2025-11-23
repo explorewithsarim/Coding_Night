@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Media App</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+</head>
+
+<body>
+    <div class="app-container">
+        <header class="header">
+            <div class="header-content">
+                <div class="header-left">
+                    <h1 class="logo">📱 SocialApp</h1>
+                </div>
+                <div class="header-right">
+                    <div class="user-profile">
+                        <div class="user-avatar">👤</div>
+                        <span id="welcomeMessage">Welcome, User</span>
+                    </div>
+                    <button id="themeToggle" class="btn btn-icon" title="Toggle Theme">🌙</button>
+                    <button id="logoutBtn" class="btn btn-danger">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="post-creation">
+                <h2>Create Post</h2>
+                <form id="postForm">
+                    <textarea id="postText" placeholder="What's on your mind?" rows="3" required></textarea>
+                    <div class="form-bottom">
+                        <input type="url" id="postImage" placeholder="Paste image URL" class="image-url-input">
+                        <button type="submit" class="btn btn-primary post-btn">📝 Post</button>
+                    </div>
+                    <div id="imagePreview" class="image-preview">
+
+                    </div>
+                </form>
+            </div>
+
+            <div class="controls">
+                <div class="search-container">
+                    <input type="text" id="searchInput" placeholder="Search posts...">
+                </div>
+
+                <div class="sort-buttons">
+                    <button class="btn btn-secondary active" data-sort="latest">Latest</button>
+                    <button class="btn btn-secondary" data-sort="oldest">Oldest</button>
+                    <button class="btn btn-secondary" data-sort="most-liked">Most Liked</button>
+                </div>
+
+                <div class="filters">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="filterImages"> Only posts with images
+                    </label>
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="filterLiked"> Only liked posts
+                    </label>
+                </div>
+            </div>
+
+            <div id="postsContainer" class="posts-container">
+            </div>
+        </main>
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
